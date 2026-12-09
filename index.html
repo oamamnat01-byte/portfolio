@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amnat Udtapam — 3D Environment, Architectural &amp; Built-in Interior Portfolio</title>
+<style>
+  :root {
+    --bg: #0D0F13;
+    --surface: #141820;
+    --surface-2: #1B212D;
+    --border: #262C38;
+    --gold: #D4AF6A;
+    --gold-soft: rgba(212, 175, 106, 0.14);
+    --text: #F4F5F7;
+    --muted: #9BA3B0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', 'Leelawadee UI', 'Tahoma', sans-serif;
+    line-height: 1.55;
+  }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(13, 15, 19, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .brand-name {
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #FFFFFF;
+  }
+  .brand-role {
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+  }
+  .nav-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .filter-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .filter-btn:hover {
+    border-color: var(--gold);
+    color: #FFFFFF;
+  }
+  .filter-btn.active {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .pdf-btn {
+    background: var(--gold);
+    color: #0D0F13;
+    text-decoration: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    transition: opacity 0.18s ease;
+  }
+  .pdf-btn:hover { opacity: 0.88; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 460px;
+    display: flex;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.62) contrast(1.06);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, rgba(13,15,19,0.95) 0%, rgba(13,15,19,0.75) 50%, rgba(13,15,19,0.3) 100%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1380px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 54px 24px 40px;
+  }
+  .hero-kicker {
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .hero-sub {
+    max-width: 720px;
+    color: #D4DBE6;
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .stat-pill {
+    background: rgba(20, 24, 32, 0.85);
+    border: 1px solid rgba(212, 175, 106, 0.4);
+    border-radius: 8px;
+    padding: 10px 16px;
+    min-width: 155px;
+  }
+  .stat-pill strong {
+    display: block;
+    color: var(--gold);
+    font-size: 1.05rem;
+  }
+  .stat-pill span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 36px 24px 64px;
+  }
+  .section-block {
+    margin-bottom: 52px;
+  }
+  .section-block.hidden {
+    display: none;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-head-left {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .sec-num {
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+  }
+  .section-head h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .section-meta {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .spec-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 11px 16px;
+    margin-bottom: 18px;
+    font-size: 0.86rem;
+    color: #D4DBE6;
+  }
+  .spec-strip strong { color: var(--gold); }
+
+  /* Video Grid */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 20px;
+  }
+  .video-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .video-card video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    display: block;
+  }
+  .video-info {
+    padding: 12px 15px;
+  }
+  .video-info h3 {
+    font-size: 0.98rem;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+  .video-info p {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* Gallery Grids */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .gallery-grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+  }
+  .card.span-2 {
+    grid-column: span 2;
+  }
+  .card-img-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #090B0E;
+    overflow: hidden;
+  }
+  .card-img-wrap.white-bg {
+    background: #FFFFFF;
+  }
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card-img-wrap.contain img {
+    object-fit: contain;
+  }
+  .card-cap {
+    padding: 10px 14px;
+    font-size: 0.84rem;
+    color: #D4DBE6;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-cap span.hint {
+    font-size: 0.74rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* Contact Footer */
+  .footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 36px 24px;
+  }
+  .footer-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+  }
+  .footer h3 {
+    color: var(--gold);
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+  .footer p {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .contact-chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(7, 9, 12, 0.95);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .lightbox.open {
+    display: flex;
+  }
+  .lightbox img {
+    max-width: 94vw;
+    max-height: 82vh;
+    object-fit: contain;
+    border: 1px solid #303746;
+    border-radius: 6px;
+    background: #111;
+  }
+  .lb-bar {
+    margin-top: 14px;
+    max-width: 94vw;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #E2E7F0;
+    font-size: 0.92rem;
+  }
+  .lb-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: #FFFFFF;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .lb-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  @media (max-width: 960px) {
+    .gallery-grid, .gallery-grid.cols-2 { grid-template-columns: 1fr; }
+    .card.span-2 { grid-column: span 1; }
+    .video-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-name">AMNAT UDTAPAM</span>
+      <span class="brand-role">3D &amp; Built-in Interior Portfolio</span>
+    </div>
+    <nav class="nav-controls" aria-label="Portfolio Categories">
+      <button class="filter-btn active" data-filter="all">All Works</button>
+      <button class="filter-btn" data-filter="drone">Drone Flythroughs</button>
+      <button class="filter-btn" data-filter="game">3D Environments &amp; Game</button>
+      <button class="filter-btn" data-filter="interior">Built-in Interior &amp; CAD</button>
+      <a class="pdf-btn" href="./Amnat_Udtapam_3D_Portfolio_2026.pdf" target="_blank">Open PDF Portfolio</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-bg" src="media/images/rotunda_interior_dome.jpg" alt="Grand Imperial Rotunda">
+  <div class="hero-scrim"></div>
+  <div class="hero-inner">
+    <div class="hero-kicker">3D ENVIRONMENT &middot; ARCHITECTURAL &middot; BUILT-IN INTERIOR</div>
+    <h1>AMNAT UDTAPAM</h1>
+    <p class="hero-sub">
+      Blender 5.2 Cycles &amp; PBR asset production, modular game environments (FBX/GLB), photorealistic V-Wood built-in interior visualization, millimeter-accurate technical CAD drawings, and continuous 3D drone walkthrough animations.
+    </p>
+    <div class="stat-row">
+      <div class="stat-pill"><strong>5 Flagship Projects</strong><span>Game Worlds &amp; Luxury Villas</span></div>
+      <div class="stat-pill"><strong>16+ Built-in Rooms</strong><span>V-Wood Blender &amp; CAD Sheets</span></div>
+      <div class="stat-pill"><strong>5 Playable Reels</strong><span>Continuous 3D Drone Tours</span></div>
+      <div class="stat-pill"><strong>100% Real Assets</strong><span>Click Any Render to Zoom</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- DRONE SHOWREELS -->
+  <section class="section-block" data-category="drone">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="sec-num">REELS</span>
+        <h2>Playable 3D Drone Walkthrough Showreels</h2>
+      </div>
+      <span class="section-meta">Continuous 1-Take Camera Paths &middot; Blender Cycles + RIFE Smooth</span>
+    </div>
+    <div class="video-grid">
+      <article class="video-card">
+        <video controls preload="metadata" poster="media/images/rotunda_interior_dome.jpg">
+          <source src="media/videos/rotunda_drone.mp4" type="video/mp4">
+        </video>
+        <div class="video-info">
+          <h3>Grand Imperial Rotunda — Inside-Out Drone Tour</h3>
+          <p>3-level walkable celestial observatory swooping out through open cathedral doors to the 69.5m plaza.</p>
+        </div>
+      </article>
+      <article class="video-card">
+        <video controls preload="metadata" poster="media/images/robinhood_hero_street.jpg">
+          <source src="media/videos/robinhood_drone.mp4" type="video/mp4">
+        </video>
+        <div class="video-info">
+          <h3>Medieval Nottingham (&ldquo;Robin Hood&rdquo;) — Town Drone Flythrough</h3>
+          <p>Continuous flight from stone bridge along High Street, under the timber skybridge, through the gatehouse arch to Castle Keep.</p>
+        </div>
+      </article>
+      <article class="video-card">
+        <video controls preload="metadata" poster="media/images/vwood_luxury_kitchen.jpg">
+          <source src="media/videos/modern_classic_builtin_drone.mp4" type="video/mp4">
+        </video>
+        <div class="video-info">
+          <h3>Modern Classic Luxury Villa — 15s 3-Zone Built-in Drone Tour</h3>
+          <p>1-take interior camera gliding through the bronze foyer arch, curved kitchen island with animated drawer, into the display room.</p>
+        </div>
+      </article>
+      <article class="video-card">
+        <video controls preload="metadata" poster="media/images/vwood_navy_gold_hero.jpg">
+          <source src="media/videos/navy_gold_kitchen_drone.mp4" type="video/mp4">
+        </video>
+        <div class="video-info">
+          <h3>Navy &amp; Gold Island Kitchen — 15s Interior Drone Tour</h3>
+          <p>Photoreal daylight interior flythrough highlighting custom cabinetry, brushed brass hardware, marble island, and wine bar.</p>
+        </div>
+      </article>
+      <article class="video-card">
+        <video controls preload="metadata" poster="media/images/vwood_16rooms_grid.jpg">
+          <source src="media/videos/vwood_showreel_16rooms.mp4" type="video/mp4">
+        </video>
+        <div class="video-info">
+          <h3>V-Wood 16-Room Built-in Showreel — 30s Highlight</h3>
+          <p>Multi-room built-in showcase spanning modern, classic, Muji, and dark luxury kitchens, living walls, bedrooms, and wardrobes.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJECT 01: ROTUNDA -->
+  <section class="section-block" data-category="game">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="sec-num">01</span>
+        <h2>Grand Imperial Rotunda &amp; Celestial Observatory</h2>
+      </div>
+      <span class="section-meta">Blender 5.2 Cycles &middot; Modular Game &amp; Cinematic Pack</span>
+    </div>
+    <div class="spec-strip">
+      <span><strong>Dimensions:</strong> 69.5 &times; 69.5 &times; 44.0 m (3-Level Walkable)</span>
+      <span><strong>Geometry:</strong> 582,106 Tris &middot; 502 Meshes</span>
+      <span><strong>Modular Kit:</strong> 63 Individual FBX Pieces (5 Rigged)</span>
+      <span><strong>Textures:</strong> 27 PBR 2K/4K Maps</span>
+    </div>
+    <div class="gallery-grid">
+      <div class="card span-2" data-lb="media/images/rotunda_interior_dome.jpg" data-cap="Grand Imperial Rotunda — 3-Level Walkable Interior &amp; Brass Celestial Orrery">
+        <div class="card-img-wrap"><img src="media/images/rotunda_interior_dome.jpg" alt="Rotunda Interior"></div>
+        <div class="card-cap"><span>Interior Hero — Orrery Dome &amp; 3-Level Library</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/rotunda_exterior_plaza.jpg" data-cap="Grand Imperial Rotunda — Exterior Golden Plaza &amp; Glazed Dome">
+        <div class="card-img-wrap"><img src="media/images/rotunda_exterior_plaza.jpg" alt="Rotunda Exterior"></div>
+        <div class="card-cap"><span>Exterior Plaza &amp; Glazed Dome</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/rotunda_bookcase_craft.jpg" data-cap="Rotunda Interior Detail — Curved Oak Bookcases, Rolling Ladder &amp; Scroll Rack">
+        <div class="card-img-wrap"><img src="media/images/rotunda_bookcase_craft.jpg" alt="Rotunda Bookcase"></div>
+        <div class="card-cap"><span>Bookcase &amp; Rolling Ladder Detail</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/rotunda_modular_zoo.jpg" data-cap="63 Modular FBX Asset Zoo — Origin-Snapped Architectural &amp; Prop Pieces">
+        <div class="card-img-wrap"><img src="media/images/rotunda_modular_zoo.jpg" alt="Rotunda Modular Kit"></div>
+        <div class="card-cap"><span>63 Modular FBX Asset Zoo</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/rotunda_wireframe.jpg" data-cap="Grand Imperial Rotunda — Clean Architectural Wireframe Topology">
+        <div class="card-img-wrap"><img src="media/images/rotunda_wireframe.jpg" alt="Rotunda Wireframe"></div>
+        <div class="card-cap"><span>Wireframe Topology Proof</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card span-2" data-lb="media/images/rotunda_drone_keyframes.jpg" data-cap="Rotunda 3-Stage Promo — 6-Stage Build-Up, Clay/Cycles Wipe &amp; Inside-Out Drone Tour">
+        <div class="card-img-wrap contain"><img src="media/images/rotunda_drone_keyframes.jpg" alt="Rotunda Drone Keyframes"></div>
+        <div class="card-cap"><span>3-Stage Build-Up, Wipe &amp; Drone Keyframes</span><span class="hint">Zoom</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 02: ROBIN HOOD NOTTINGHAM -->
+  <section class="section-block" data-category="game">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="sec-num">02</span>
+        <h2>Medieval Nottingham Town — &ldquo;Robin Hood&rdquo; Environment</h2>
+      </div>
+      <span class="section-meta">18+ Walkable Medieval Buildings &middot; Exterior &amp; Candlelit Tavern Interior</span>
+    </div>
+    <div class="spec-strip">
+      <span><strong>Scope:</strong> High Street, Market Cross, Norman Gatehouse, Castle Keep, Bell Tower &amp; Sherwood Hills</span>
+      <span><strong>Lookdev:</strong> Weathered Limestone, Wet Cobblestone, Volumetric Mist &amp; Warm Lanterns</span>
+    </div>
+    <div class="gallery-grid">
+      <div class="card span-2" data-lb="media/images/robinhood_hero_street.jpg" data-cap="Medieval Nottingham — High Street Hero View toward Norman Gatehouse">
+        <div class="card-img-wrap"><img src="media/images/robinhood_hero_street.jpg" alt="Nottingham Hero Street"></div>
+        <div class="card-cap"><span>High Street Hero — Market Cross &amp; Gatehouse</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/robinhood_aerial_town.jpg" data-cap="Medieval Nottingham — Aerial Establishing View with Castle Keep &amp; Bell Tower">
+        <div class="card-img-wrap"><img src="media/images/robinhood_aerial_town.jpg" alt="Nottingham Aerial"></div>
+        <div class="card-cap"><span>Aerial Establishing &amp; Castle Keep</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/robinhood_tavern_interior.jpg" data-cap="Medieval Nottingham — Walkable Candlelit Tavern Interior with Mezzanine">
+        <div class="card-img-wrap"><img src="media/images/robinhood_tavern_interior.jpg" alt="Tavern Interior"></div>
+        <div class="card-cap"><span>Walkable Candlelit Tavern Interior</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card span-2" data-lb="media/images/robinhood_clay_vs_final.jpg" data-cap="Nottingham Town — Workbench Clay Geometry vs. Final Cycles Movie Render">
+        <div class="card-img-wrap contain"><img src="media/images/robinhood_clay_vs_final.jpg" alt="Clay vs Final"></div>
+        <div class="card-cap"><span>Clay Geometry vs. Final Cycles Lookdev</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/robinhood_asset_zoo.jpg" data-cap="Nottingham Town — Modular Architectural &amp; Medieval Prop Asset Zoo">
+        <div class="card-img-wrap"><img src="media/images/robinhood_asset_zoo.jpg" alt="Robin Hood Asset Zoo"></div>
+        <div class="card-cap"><span>Modular Town &amp; Prop Asset Zoo</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card span-2" data-lb="media/images/robinhood_drone_8frames.jpg" data-cap="Nottingham Town — 10-Second Continuous Drone Flight Map (8 Keyframes)">
+        <div class="card-img-wrap contain"><img src="media/images/robinhood_drone_8frames.jpg" alt="Robin Hood Drone Keyframes"></div>
+        <div class="card-cap"><span>10s Continuous Drone Flight Storyboard</span><span class="hint">Zoom</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 03: MEDIEVAL KOREAN EXILE VILLAGE -->
+  <section class="section-block" data-category="game">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="sec-num">03</span>
+        <h2>Medieval Korean Exile Village — 6-Building Modular Pack</h2>
+      </div>
+      <span class="section-meta">Joseon Historical Architecture &middot; Exterior Courtyard &amp; 4 Walkable Interiors</span>
+    </div>
+    <div class="spec-strip">
+      <span><strong>Buildings:</strong> Exile Main Hall, Royal Throne Hall, Cliffside Pavilion, Courtyard Gate, Magistrate Hall &amp; Thatched Cottage</span>
+      <span><strong>Assets:</strong> Custom Curved Giwa Roofs, Mossy Boulders, Pine Trees &amp; Traditional Hanok Interiors</span>
+    </div>
+    <div class="gallery-grid">
+      <div class="card span-2" data-lb="media/images/korean_hero_cover.jpg" data-cap="Medieval Korean Exile Village — Courtyard Hero with Giwa Roofs &amp; Mountain Backdrop">
+        <div class="card-img-wrap"><img src="media/images/korean_hero_cover.jpg" alt="Korean Village Hero"></div>
+        <div class="card-cap"><span>Courtyard Hero — Giwa Roofs &amp; Stone Gate</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/korean_village_zoo.jpg" data-cap="Medieval Korean Exile Village — Full 6-Building Village Overview">
+        <div class="card-img-wrap"><img src="media/images/korean_village_zoo.jpg" alt="Korean Village Overview"></div>
+        <div class="card-cap"><span>Full 6-Building Village Overview</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card span-2" data-lb="media/images/korean_interiors_2x2.jpg" data-cap="Medieval Korean Exile Village — 4 Walkable Traditional Interiors (Throne Hall, Study, Agungi Kitchen, Hanok)">
+        <div class="card-img-wrap"><img src="media/images/korean_interiors_2x2.jpg" alt="Korean Interiors 2x2"></div>
+        <div class="card-cap"><span>4 Walkable Traditional Interiors (Throne Hall, Study, Kitchen, Hanok)</span><span class="hint">Zoom</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 04: MODERN CLASSIC LUXURY VILLA (V-WOOD BLENDER) -->
+  <section class="section-block" data-category="interior">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="sec-num">04</span>
+        <h2>Modern Classic Luxury Villa — 3-Zone Built-in Interior &amp; CAD</h2>
+      </div>
+      <span class="section-meta">V-Wood Blender Cycles &middot; 61.2 sq.m Connected Interior + Shop Drawings</span>
+    </div>
+    <div class="spec-strip">
+      <span><strong>Precision:</strong> 1:1 Millimeter Parametric Built-in (2.5mm Door Reveal, 18mm Panels, 20mm Marble Tops)</span>
+      <span><strong>Deliverables:</strong> Photoreal Stills, Animated Drawer Hardware, CAD Sheets A-01 &amp; A-02, 15s 1-Take Drone Video</span>
+    </div>
+    <div class="gallery-grid">
+      <div class="card span-2" data-lb="media/images/vwood_luxury_kitchen.jpg" data-cap="Modern Classic Luxury Villa — Zone 1 Kitchen Island, Brass Plinth &amp; Nero Marquina Marble">
+        <div class="card-img-wrap"><img src="media/images/vwood_luxury_kitchen.jpg" alt="Modern Classic Kitchen"></div>
+        <div class="card-cap"><span>Zone 1 — Luxury Kitchen Island &amp; Brass Trim</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/vwood_hallway_arch.jpg" data-cap="Modern Classic Luxury Villa — Zone 2 Dark Walnut &amp; Brass Arch Foyer">
+        <div class="card-img-wrap"><img src="media/images/vwood_hallway_arch.jpg" alt="Hallway Arch"></div>
+        <div class="card-cap"><span>Zone 2 — Bronze Arch Foyer Hall</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/vwood_display_cabinet.jpg" data-cap="Modern Classic Luxury Villa — Zone 3 Backlit Art-Toy Built-in Display Room">
+        <div class="card-img-wrap"><img src="media/images/vwood_display_cabinet.jpg" alt="Display Cabinet"></div>
+        <div class="card-cap"><span>Zone 3 — Backlit Built-in Display Room</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/vwood_drawer_detail.jpg" data-cap="Built-in Hardware Detail — Soft-Close Oak Cutlery Organizer Drawer">
+        <div class="card-img-wrap"><img src="media/images/vwood_drawer_detail.jpg" alt="Drawer Detail"></div>
+        <div class="card-cap"><span>Animated Cutlery Drawer Detail</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/vwood_drone_storyboard.jpg" data-cap="Modern Classic Villa — 15-Second Continuous 1-Take Interior Drone Storyboard">
+        <div class="card-img-wrap contain"><img src="media/images/vwood_drone_storyboard.jpg" alt="Drone Storyboard"></div>
+        <div class="card-cap"><span>15s Interior Drone Storyboard</span><span class="hint">Zoom</span></div>
+      </div>
+    </div>
+    <div class="gallery-grid cols-2" style="margin-top: 16px;">
+      <div class="card" data-lb="media/images/drawing_a01_floorplan.png" data-cap="Sheet A-01 — Floor Plan, IES Lighting Layout &amp; Material Schedule (Millimeter Scale)">
+        <div class="card-img-wrap contain white-bg"><img src="media/images/drawing_a01_floorplan.png" alt="Sheet A-01 Floor Plan"></div>
+        <div class="card-cap"><span>CAD Sheet A-01 — Floor Plan, Lighting &amp; Material Schedule</span><span class="hint">Zoom CAD</span></div>
+      </div>
+      <div class="card" data-lb="media/images/drawing_a02_elevations.png" data-cap="Sheet A-02 — Interior Built-in Elevations &amp; Arch Fabrication Specifications">
+        <div class="card-img-wrap contain white-bg"><img src="media/images/drawing_a02_elevations.png" alt="Sheet A-02 Elevations"></div>
+        <div class="card-cap"><span>CAD Sheet A-02 — Built-in Elevations &amp; Arch Spec</span><span class="hint">Zoom CAD</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 05: V-WOOD 16-ROOM COLLECTION -->
+  <section class="section-block" data-category="interior">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="sec-num">05</span>
+        <h2>Custom Built-in Interior Collection — 16 Complete Rooms</h2>
+      </div>
+      <span class="section-meta">Kitchens &middot; Wine Bar &middot; Walk-in Wardrobes &middot; Living &amp; Bedrooms</span>
+    </div>
+    <div class="gallery-grid">
+      <div class="card" data-lb="media/images/vwood_navy_gold_hero.jpg" data-cap="Navy &amp; Brushed Gold Island Kitchen — Natural Daylight &amp; Marble Island">
+        <div class="card-img-wrap"><img src="media/images/vwood_navy_gold_hero.jpg" alt="Navy Gold Kitchen"></div>
+        <div class="card-cap"><span>Navy &amp; Gold Island Kitchen</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/vwood_pearl_kitchen.jpg" data-cap="Pearl Moulded Luxury L-Kitchen with Backlit Glass Vitrine">
+        <div class="card-img-wrap"><img src="media/images/vwood_pearl_kitchen.jpg" alt="Pearl Kitchen"></div>
+        <div class="card-cap"><span>Pearl Moulded Luxury Kitchen</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/vwood_sage_kitchen.jpg" data-cap="Sage Green Classic Moulded U-Shaped Kitchen">
+        <div class="card-img-wrap"><img src="media/images/vwood_sage_kitchen.jpg" alt="Sage Green Kitchen"></div>
+        <div class="card-cap"><span>Sage Green Classic U-Kitchen</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card span-2" data-lb="media/images/vwood_16rooms_grid.jpg" data-cap="V-Wood Blender — 16 Complete Built-in Rooms Overview Grid">
+        <div class="card-img-wrap"><img src="media/images/vwood_16rooms_grid.jpg" alt="16 Rooms Grid"></div>
+        <div class="card-cap"><span>16 Complete Built-in Rooms Overview Grid</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/vwood_walkin_wardrobe.jpg" data-cap="Walk-in Wardrobe Built-in — Smoked Glass Doors &amp; Warm Strip LED">
+        <div class="card-img-wrap"><img src="media/images/vwood_walkin_wardrobe.jpg" alt="Walk-in Wardrobe"></div>
+        <div class="card-cap"><span>Walk-in Wardrobe Built-in</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/vwood_navy_winebar.jpg" data-cap="Navy &amp; Oak Built-in Wine Bar &amp; Dining Room">
+        <div class="card-img-wrap"><img src="media/images/vwood_navy_winebar.jpg" alt="Wine Bar Dining"></div>
+        <div class="card-cap"><span>Built-in Wine Bar &amp; Dining</span><span class="hint">Zoom</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 06: VERSATILITY -->
+  <section class="section-block" data-category="game interior">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="sec-num">06</span>
+        <h2>Additional Production Versatility — Game-Ready &amp; Structural Packaging</h2>
+      </div>
+      <span class="section-meta">Roblox Studio GLB/FBX Optimization &middot; 1:1 DXF Packaging Dielines</span>
+    </div>
+    <div class="gallery-grid cols-2">
+      <div class="card" data-lb="media/images/roblox_house_catalog.jpg" data-cap="Roblox Studio 3D House Catalog — 6 Verified GLB/FBX Houses (&le;15k Tris/Mesh, Baked PBR)">
+        <div class="card-img-wrap contain"><img src="media/images/roblox_house_catalog.jpg" alt="Roblox House Catalog"></div>
+        <div class="card-cap"><span>6 Verified Game-Ready GLB/FBX Houses (Roblox Studio)</span><span class="hint">Zoom</span></div>
+      </div>
+      <div class="card" data-lb="media/images/packaging_animal_carrier.jpg" data-cap="Structural Packaging Design — 1:1 CAD DXF Dielines &amp; 3D Folded Eco Cup Carrier">
+        <div class="card-img-wrap"><img src="media/images/packaging_animal_carrier.jpg" alt="Structural Packaging"></div>
+        <div class="card-cap"><span>3D Structural Packaging &amp; 1:1 DXF Dieline</span><span class="hint">Zoom</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <h3>AMNAT UDTAPAM</h3>
+      <p>3D Environment, Architectural &amp; Built-in Interior Artist &middot; Samut Prakan, Thailand &middot; Available Immediately (Remote / WFH / Full-Time / Contract)</p>
+    </div>
+    <div class="footer-links">
+      <a class="contact-chip" href="mailto:oam.amnat01@gmail.com">oam.amnat01@gmail.com</a>
+      <a class="contact-chip" href="tel:+66929677899">+66 92-967-7899</a>
+      <a class="pdf-btn" href="./Amnat_Udtapam_3D_Portfolio_2026.pdf" target="_blank">Download 10-Page PDF</a>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <img id="lb-img" src="" alt="">
+  <div class="lb-bar">
+    <button class="lb-btn" id="lb-prev">&larr; Prev</button>
+    <span id="lb-cap"></span>
+    <button class="lb-btn" id="lb-next">Next &rarr;</button>
+    <button class="lb-btn" id="lb-close">Close (ESC)</button>
+  </div>
+</div>
+
+<script>
+  // Category filtering
+  const buttons = document.querySelectorAll('.filter-btn');
+  const sections = document.querySelectorAll('.section-block');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      sections.forEach(sec => {
+        const cats = (sec.dataset.category || '').split(' ');
+        if (filter === 'all' || cats.includes(filter)) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Lightbox
+  const cards = Array.from(document.querySelectorAll('.card[data-lb]'));
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-cap');
+  let idx = 0;
+
+  function showLightbox(i) {
+    idx = (i + cards.length) % cards.length;
+    lbImg.src = cards[idx].dataset.lb;
+    lbCap.textContent = cards[idx].dataset.cap || '';
+    lb.classList.add('open');
+  }
+  cards.forEach((c, i) => c.addEventListener('click', () => showLightbox(i)));
+  document.getElementById('lb-prev').addEventListener('click', () => showLightbox(idx - 1));
+  document.getElementById('lb-next').addEventListener('click', () => showLightbox(idx + 1));
+  document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('open'));
+  lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') lb.classList.remove('open');
+    if (e.key === 'ArrowLeft') showLightbox(idx - 1);
+    if (e.key === 'ArrowRight') showLightbox(idx + 1);
+  });
+</script>
+</body>
+</html>
